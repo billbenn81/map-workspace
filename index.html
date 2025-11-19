@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Property Map — Workspace</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster/dist/MarkerCluster.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster/dist/MarkerCluster.Default.css">
+<script src="https://unpkg.com/leaflet.markercluster/dist/leaflet.markercluster.js"></script>
+</head>
+<body>
+  <div id="map"></div>
+<!-- UI controls -->
+<div id="map-controls" style="
+  position:absolute; top:10px; right:10px; z-index:10000;
+  background:#111a; color:#fff; backdrop-filter: blur(6px);
+  padding:12px; border-radius:10px; width:280px; font:13px/1.3 system-ui;">
+  <div style="font-weight:600; margin-bottom:6px">Map Controls</div>
+
+  <label>Marker radius:
+    <input id="ctl-radius" type="range" min="2" max="20" step="1" value="6">
+    <span id="ctl-radius-val">6</span>
+  </label><br>
+
+  <label>Fill opacity:
+    <input id="ctl-fillopacity" type="range" min="0" max="1" step="0.05" value="0.85">
+    <span id="ctl-fillopacity-val">0.85</span>
+  </label><br>
+
+  <label>Stroke color:
+    <input id="ctl-stroke" type="color" value="#3388ff">
+  </label>
+  <label style="margin-left:8px">Fill color:
+    <input id="ctl-fill" type="color" value="#3388ff">
+  </label>
+
+  <hr style="border:none;border-top:1px solid #ffffff33; margin:10px 0">
+<hr style="border:none;border-top:1px solid #ffffff33; margin:10px 0">
+
+<label>Stroke weight:
+  <input id="ctl-weight" type="range" min="0" max="6" step="1" value="1">
+  <span id="ctl-weight-val">1</span>
+</label><br>
+
+<label>Basemap:
+  <select id="ctl-basemap">
+    <option value="osm">OpenStreetMap</option>
+    <option value="carto-light">Carto Light</option>
+    <option value="carto-dark">Carto Dark</option>
+    <option value="esri">Esri World Imagery</option>
+    <option value="toner-lite">Stamen Toner Lite</option>
+  </select>
+</label>
+
+<label style="display:block; margin-top:8px">
+  <input id="ctl-cluster" type="checkbox"> Use clustering
+</label>
+  <div id="filter-block" style="display:none">
+    <div style="font-weight:600; margin-bottom:6px">Filter (numeric)</div>
+    <label>Property:
+      <select id="ctl-prop"></select>
+    </label><br>
+    <label>Min:
+      <input id="ctl-min" type="number" step="any" placeholder="auto">
+    </label>
+    <label style="margin-left:6px">Max:
+      <input id="ctl-max" type="number" step="any" placeholder="auto">
+    </label>
+    <button id="ctl-clear" style="margin-left:6px; padding:2px 6px; border-radius:6px; border:1px solid #ffffff33; background:#0003; color:#fff; cursor:pointer">Clear</button>
+  </div>
+</div>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+          integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
